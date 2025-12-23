@@ -1,0 +1,61 @@
+/* Estilos de la sección Portfolio */
+
+/* Tarjeta de proyecto */
+.project-card {
+  @apply p-6 rounded-lg border border-glow-cyan transition-all duration-300;
+}
+
+.project-card:hover {
+  @apply transform scale-105;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+  border-color: #00ffff;
+}
+
+/* Badge de tecnología */
+.tech-badge {
+  @apply px-3 py-1 rounded-full bg-cyber-gray border border-cyber-green/50 text-cyber-green text-sm font-mono transition-all duration-300;
+}
+
+.tech-badge:hover {
+  @apply border-cyber-green bg-cyber-green/10 transform scale-105;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+}
+
+/* Enlaces del proyecto */
+.project-link {
+  @apply flex items-center gap-2 px-4 py-2 rounded-lg bg-cyber-gray border border-cyber-cyan/30 text-cyber-cyan text-sm font-medium transition-all duration-300;
+}
+
+.project-link:hover {
+  @apply border-cyber-cyan bg-cyber-cyan/10;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+/* Animaciones */
+.animate-fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+.animate-slide-in {
+  animation: slideInFromBottom 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

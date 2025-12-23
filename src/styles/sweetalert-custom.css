@@ -1,0 +1,240 @@
+/* ============================================
+   SweetAlert2 Custom Styles - Cyberpunk Theme
+   ============================================ */
+
+/* Popup Base - Cyberpunk Style */
+.swal-cyberpunk-popup {
+  border-radius: 8px;
+  border: 2px solid #00ffff;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.4),
+    0 0 40px rgba(0, 255, 255, 0.2),
+    inset 0 0 20px rgba(0, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* Success Alert - Cyan Glow */
+.swal2-icon-success {
+  border-color: #00ffff !important;
+}
+
+.swal2-success-ring {
+  border-color: rgba(0, 255, 255, 0.3) !important;
+}
+
+.swal2-success-line-tip,
+.swal2-success-line-long {
+  background-color: #00ffff !important;
+}
+
+.swal2-popup.swal2-show.swal-success {
+  border-color: #00ffff !important;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.5),
+    0 0 40px rgba(0, 255, 255, 0.3),
+    inset 0 0 20px rgba(0, 255, 255, 0.08) !important;
+}
+
+/* Error Alert - Red Glow */
+.swal2-icon-error {
+  border-color: #ff0040 !important;
+}
+
+.swal2-x-mark-line-left,
+.swal2-x-mark-line-right {
+  background-color: #ff0040 !important;
+}
+
+.swal2-popup.swal2-show.swal-error {
+  border-color: #ff0040 !important;
+  box-shadow: 
+    0 0 20px rgba(255, 0, 64, 0.5),
+    0 0 40px rgba(255, 0, 64, 0.3),
+    inset 0 0 20px rgba(255, 0, 64, 0.08) !important;
+}
+
+/* Warning Alert - Orange/Yellow Glow */
+.swal2-icon-warning {
+  border-color: #ffaa00 !important;
+  color: #ffaa00 !important;
+}
+
+.swal2-popup.swal2-show.swal-warning {
+  border-color: #ffaa00 !important;
+  box-shadow: 
+    0 0 20px rgba(255, 170, 0, 0.5),
+    0 0 40px rgba(255, 170, 0, 0.3),
+    inset 0 0 20px rgba(255, 170, 0, 0.08) !important;
+}
+
+/* Info Alert - Blue Glow */
+.swal2-icon-info {
+  border-color: #0099ff !important;
+  color: #0099ff !important;
+}
+
+.swal2-popup.swal2-show.swal-info {
+  border-color: #0099ff !important;
+  box-shadow: 
+    0 0 20px rgba(0, 153, 255, 0.5),
+    0 0 40px rgba(0, 153, 255, 0.3),
+    inset 0 0 20px rgba(0, 153, 255, 0.08) !important;
+}
+
+/* Buttons - Cyberpunk Style */
+.swal-cyberpunk-button {
+  border: 1px solid currentColor !important;
+  border-radius: 4px !important;
+  padding: 10px 24px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  font-size: 13px !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Confirm Button - Cyan */
+.swal-cyberpunk-button-confirm {
+  background-color: transparent !important;
+  color: #00ffff !important;
+  border-color: #00ffff !important;
+}
+
+.swal-cyberpunk-button-confirm:hover {
+  background-color: rgba(0, 255, 255, 0.1) !important;
+  box-shadow: 
+    0 0 15px rgba(0, 255, 255, 0.6),
+    0 0 30px rgba(0, 255, 255, 0.4),
+    inset 0 0 10px rgba(0, 255, 255, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+.swal-cyberpunk-button-confirm:active {
+  transform: translateY(0) !important;
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.4),
+    inset 0 0 5px rgba(0, 255, 255, 0.3) !important;
+}
+
+/* Cancel Button - Red */
+.swal-cyberpunk-button-cancel {
+  background-color: transparent !important;
+  color: #ff0040 !important;
+  border-color: #ff0040 !important;
+}
+
+.swal-cyberpunk-button-cancel:hover {
+  background-color: rgba(255, 0, 64, 0.1) !important;
+  box-shadow: 
+    0 0 15px rgba(255, 0, 64, 0.6),
+    0 0 30px rgba(255, 0, 64, 0.4),
+    inset 0 0 10px rgba(255, 0, 64, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+.swal-cyberpunk-button-cancel:active {
+  transform: translateY(0) !important;
+  box-shadow: 
+    0 0 10px rgba(255, 0, 64, 0.4),
+    inset 0 0 5px rgba(255, 0, 64, 0.3) !important;
+}
+
+/* Title */
+.swal2-title {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Content Text */
+.swal2-html-container {
+  color: #cccccc !important;
+  font-size: 15px !important;
+}
+
+/* Timer Progress Bar */
+.swal2-timer-progress-bar {
+  background: linear-gradient(90deg, #00ffff, #00cccc) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.6) !important;
+}
+
+/* Backdrop */
+.swal2-backdrop-show {
+  backdrop-filter: blur(3px);
+}
+
+/* Loading State */
+.swal2-loader {
+  border-color: #00ffff transparent #00ffff transparent !important;
+}
+
+/* Close Button */
+.swal2-close {
+  color: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+
+.swal2-close:hover {
+  color: #00ffff !important;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8) !important;
+}
+
+/* Input Fields (if used) */
+.swal2-input,
+.swal2-textarea {
+  background-color: #2a2a2a !important;
+  border: 1px solid #00ffff !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.1) !important;
+}
+
+.swal2-input:focus,
+.swal2-textarea:focus {
+  border-color: #00ffff !important;
+  box-shadow: 
+    0 0 15px rgba(0, 255, 255, 0.4),
+    inset 0 0 10px rgba(0, 255, 255, 0.2) !important;
+  outline: none !important;
+}
+
+/* Validation Message */
+.swal2-validation-message {
+  background-color: rgba(255, 0, 64, 0.1) !important;
+  border: 1px solid #ff0040 !important;
+  color: #ff0040 !important;
+}
+
+/* Footer */
+.swal2-footer {
+  border-top: 1px solid rgba(0, 255, 255, 0.2) !important;
+  color: #999999 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .swal-cyberpunk-popup {
+    box-shadow: 
+      0 0 15px rgba(0, 255, 255, 0.3),
+      0 0 30px rgba(0, 255, 255, 0.15),
+      inset 0 0 15px rgba(0, 255, 255, 0.05);
+  }
+  
+  .swal-cyberpunk-button {
+    font-size: 12px !important;
+    padding: 8px 20px !important;
+  }
+}
+
+/* Accessibility - Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .swal-cyberpunk-button,
+  .swal2-close {
+    transition: none !important;
+  }
+  
+  .swal-cyberpunk-button:hover {
+    transform: none !important;
+  }
+}

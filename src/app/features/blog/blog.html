@@ -1,0 +1,151 @@
+<!-- Sección Blog -->
+<section class="min-h-screen py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <!-- Título de la sección -->
+    <div class="text-center mb-16 animate-fade-in">
+      <h1
+        class="text-5xl md:text-6xl font-bold text-cyber-cyan text-glow-cyan mb-4"
+      >
+        Blog
+      </h1>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent mx-auto mb-6"
+      ></div>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        Artículos técnicos sobre desarrollo, testing y tecnología
+      </p>
+    </div>
+
+    <!-- Filtros de categoría -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      @for (category of categories; track category) {
+      <button
+        (click)="selectCategory(category)"
+        class="category-filter"
+        [class.active]="selectedCategory() === category"
+      >
+        {{ category === 'all' ? 'Todos' : category }}
+      </button>
+      }
+    </div>
+
+    <!-- Grid de Posts -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      @for (post of filteredPosts(); track post.id) {
+      <article class="blog-card glassmorphism group">
+        <!-- Categoría badge -->
+        <div class="mb-4">
+          <span class="category-badge">{{ post.category }}</span>
+        </div>
+
+        <!-- Título -->
+        <h2
+          class="text-2xl font-bold text-cyber-magenta mb-3 group-hover:text-glow-magenta transition-all"
+        >
+          {{ post.title }}
+        </h2>
+
+        <!-- Excerpt -->
+        <p class="text-gray-300 mb-4 leading-relaxed">{{ post.excerpt }}</p>
+
+        <!-- Metadata -->
+        <div
+          class="flex items-center justify-between text-sm text-gray-500 mb-4"
+        >
+          <span class="flex items-center gap-1">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+            {{ formatDate(post.createdAt) }}
+          </span>
+          <span class="flex items-center gap-1">
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            {{ post.readTime }}
+          </span>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          @for (tag of post.tags; track tag) {
+          <span class="tag">{{ tag }}</span>
+          }
+        </div>
+
+        <!-- Botón leer más -->
+        <button class="read-more-button group/btn">
+          <span>Leer más</span>
+          <svg
+            class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M14 5l7 7m0 0l-7 7m7-7H3"
+            />
+          </svg>
+        </button>
+      </article>
+      }
+    </div>
+
+    <!-- Mensaje si no hay posts -->
+    @if (filteredPosts().length === 0) {
+    <div class="text-center py-16">
+      <div class="text-6xl mb-4">📝</div>
+      <p class="text-gray-400 text-lg">
+        No hay posts en esta categoría todavía.
+      </p>
+    </div>
+    }
+
+    <!-- CTA Newsletter (opcional) -->
+    <div
+      class="mt-16 glassmorphism p-8 rounded-lg border border-glow-cyan text-center"
+    >
+      <h3 class="text-2xl font-bold text-cyber-cyan mb-4">
+        ¿Quieres recibir más contenido?
+      </h3>
+      <p class="text-gray-400 mb-6">
+        Suscríbete para recibir notificaciones de nuevos artículos técnicos
+      </p>
+      <div class="flex gap-3 max-w-md mx-auto">
+        <input
+          type="email"
+          placeholder="tu@email.com"
+          class="flex-1 px-4 py-2 rounded-lg bg-cyber-gray border border-cyber-cyan/30 text-white placeholder-gray-500 focus:outline-none focus:border-cyber-cyan"
+        />
+        <button
+          class="px-6 py-2 bg-cyber-cyan text-black font-semibold rounded-lg hover:shadow-neon-cyan transition-all"
+        >
+          Suscribirse
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

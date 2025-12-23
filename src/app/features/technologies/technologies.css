@@ -1,0 +1,121 @@
+/* Estilos de la sección Technologies */
+
+/* Contenedor del carrusel */
+.carousel-container {
+  @apply overflow-hidden relative py-8;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+/* Track del carrusel con animación infinita */
+.carousel-track {
+  @apply flex gap-8;
+  animation: scroll 30s linear infinite;
+  width: fit-content;
+}
+
+/* Pausar animación al hover */
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+/* Animación de scroll infinito */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Tarjeta de tecnología en el carrusel */
+.tech-card {
+  @apply flex-shrink-0 w-48 p-6 rounded-lg glassmorphism border border-cyber-cyan/30 text-center transition-all duration-300;
+}
+
+.tech-card:hover {
+  @apply border-cyber-cyan transform scale-110;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+/* Icono de la tecnología */
+.tech-icon {
+  @apply text-6xl mb-4;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+}
+
+/* Nombre de la tecnología */
+.tech-name {
+  @apply text-xl font-bold mb-2;
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Categoría de la tecnología */
+.tech-category {
+  @apply text-sm text-gray-400;
+}
+
+/* Tarjeta detallada de tecnología */
+.tech-detail-card {
+  @apply p-6 rounded-lg border border-glow-cyan transition-all duration-300;
+}
+
+.tech-detail-card:hover {
+  @apply transform scale-105;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+/* Tarjeta de estadística */
+.stat-card {
+  @apply glassmorphism p-6 rounded-lg border border-cyber-magenta/30 text-center transition-all duration-300;
+}
+
+.stat-card:hover {
+  @apply border-cyber-magenta transform scale-105;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+}
+
+.stat-value {
+  @apply text-4xl font-bold text-cyber-magenta mb-2;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+  font-family: 'Fira Code', monospace;
+}
+
+.stat-label {
+  @apply text-sm text-gray-400 uppercase tracking-wider;
+}
+
+/* Animaciones */
+.animate-fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+.animate-slide-in {
+  animation: slideInFromBottom 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,38 @@
+/* Estilos del Contador de Experiencia */
+
+.experience-counter {
+  @apply p-6 rounded-lg glassmorphism border border-glow-cyan;
+}
+
+.counter-card {
+  @apply flex flex-col items-center justify-center p-4 rounded-lg bg-cyber-gray border border-cyber-cyan/30 transition-all duration-300;
+}
+
+.counter-card:hover {
+  @apply border-cyber-cyan transform scale-105;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.counter-value {
+  @apply text-4xl font-bold text-cyber-cyan mb-2;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  font-family: 'Fira Code', monospace;
+}
+
+.counter-label {
+  @apply text-sm text-gray-400 uppercase tracking-wider;
+}
+
+/* Animación para los segundos */
+.animate-pulse {
+  animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}

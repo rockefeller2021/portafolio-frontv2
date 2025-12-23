@@ -1,0 +1,72 @@
+<!-- Sección Acerca de Mí -->
+<section class="min-h-screen py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <!-- Título de la sección -->
+    <div class="text-center mb-12 animate-fade-in">
+      <h1
+        class="text-5xl md:text-6xl font-bold text-cyber-cyan text-glow-cyan mb-4"
+      >
+        Acerca de Mí
+      </h1>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent mx-auto"
+      ></div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="grid md:grid-cols-2 gap-12 mb-12">
+      <!-- Información personal -->
+      <div
+        class="glassmorphism p-8 rounded-lg border border-glow-cyan animate-slide-in"
+      >
+        <h2 class="text-3xl font-bold text-cyber-magenta mb-4">
+          {{ profile.name }}
+        </h2>
+        <p class="text-xl text-cyber-cyan mb-2">{{ profile.role }}</p>
+        <p class="text-gray-400 mb-1 font-mono">
+          <span class="text-cyber-green">@</span> {{ profile.company }}
+        </p>
+
+        <div class="w-16 h-1 bg-cyber-cyan my-6"></div>
+
+        <p class="text-gray-300 leading-relaxed mb-6">
+          {{ profile.description }}
+        </p>
+
+        <!-- Habilidades -->
+        <div class="mt-6">
+          <h3 class="text-lg font-semibold text-cyber-cyan mb-3">
+            🚀 Habilidades Principales
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            @for (skill of profile.skills; track skill) {
+            <span class="skill-badge"> {{ skill }} </span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Imagen o ilustración (placeholder) -->
+      <div
+        class="glassmorphism p-8 rounded-lg border border-glow-magenta flex items-center justify-center animate-slide-in"
+      >
+        <div class="text-center">
+          <div
+            class="w-48 h-48 mx-auto mb-6 rounded-full border-4 border-cyber-cyan bg-cyber-gray flex items-center justify-center"
+          >
+            <span class="text-6xl text-cyber-cyan">RA</span>
+          </div>
+          <p class="text-gray-400 font-mono">// QA Engineer & Developer</p>
+          <p class="text-cyber-cyan mt-2">
+            Construyendo el futuro del software
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contador de Experiencia -->
+    <div class="animate-fade-in">
+      <app-experience-counter />
+    </div>
+  </div>
+</section>

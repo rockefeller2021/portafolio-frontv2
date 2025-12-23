@@ -1,0 +1,59 @@
+/* Estilos de la sección Blog */
+
+/* Filtro de categoría */
+.category-filter {
+  @apply px-4 py-2 rounded-full bg-cyber-gray border border-cyber-cyan/30 text-gray-300 font-medium transition-all duration-300;
+}
+
+.category-filter:hover {
+  @apply border-cyber-cyan text-cyber-cyan;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.category-filter.active {
+  @apply bg-cyber-cyan text-black border-cyber-cyan;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+/* Tarjeta de blog */
+.blog-card {
+  @apply p-6 rounded-lg border border-glow-cyan transition-all duration-300;
+}
+
+.blog-card:hover {
+  @apply transform scale-105;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+/* Badge de categoría */
+.category-badge {
+  @apply inline-block px-3 py-1 rounded-full bg-cyber-magenta/20 border border-cyber-magenta text-cyber-magenta text-xs font-semibold uppercase tracking-wider;
+}
+
+/* Tag */
+.tag {
+  @apply px-2 py-1 rounded bg-cyber-gray border border-cyber-green/50 text-cyber-green text-xs font-mono;
+}
+
+/* Botón leer más */
+.read-more-button {
+  @apply flex items-center gap-2 text-cyber-cyan font-semibold transition-all duration-300;
+}
+
+.read-more-button:hover {
+  @apply text-glow-cyan;
+}
+
+/* Animaciones */
+.animate-fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,165 @@
+<!-- Sección Contacto -->
+<section class="min-h-screen py-20 px-4">
+  <div class="max-w-4xl mx-auto">
+    <!-- Título de la sección -->
+    <div class="text-center mb-16 animate-fade-in">
+      <h1
+        class="text-5xl md:text-6xl font-bold text-cyber-cyan text-glow-cyan mb-4"
+      >
+        Contacto
+      </h1>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent mx-auto mb-6"
+      ></div>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        ¿Tienes un proyecto en mente? ¡Hablemos!
+      </p>
+    </div>
+
+    <!-- Formulario de Contacto -->
+    <form
+      [formGroup]="contactForm"
+      (ngSubmit)="onSubmit()"
+      class="glassmorphism p-8 rounded-lg border border-glow-cyan animate-slide-in"
+    >
+      <!-- Nombre -->
+      <div class="mb-6">
+        <label for="name" class="block text-cyber-cyan font-semibold mb-2">
+          Nombre *
+        </label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Tu nombre completo"
+          class="form-input"
+          [class.error]="hasError('name', 'required') || hasError('name', 'minlength')"
+        />
+        @if (hasError('name', 'required')) {
+        <p class="error-message">El nombre es requerido</p>
+        } @if (hasError('name', 'minlength')) {
+        <p class="error-message">El nombre debe tener al menos 3 caracteres</p>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="mb-6">
+        <label for="email" class="block text-cyber-cyan font-semibold mb-2">
+          Email *
+        </label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="tu@email.com"
+          class="form-input"
+          [class.error]="hasError('email', 'required') || hasError('email', 'email')"
+        />
+        @if (hasError('email', 'required')) {
+        <p class="error-message">El email es requerido</p>
+        } @if (hasError('email', 'email')) {
+        <p class="error-message">El email no es válido</p>
+        }
+      </div>
+
+      <!-- Asunto -->
+      <div class="mb-6">
+        <label for="subject" class="block text-cyber-cyan font-semibold mb-2">
+          Asunto *
+        </label>
+        <input
+          id="subject"
+          type="text"
+          formControlName="subject"
+          placeholder="¿De qué quieres hablar?"
+          class="form-input"
+          [class.error]="hasError('subject', 'required') || hasError('subject', 'minlength')"
+        />
+        @if (hasError('subject', 'required')) {
+        <p class="error-message">El asunto es requerido</p>
+        } @if (hasError('subject', 'minlength')) {
+        <p class="error-message">El asunto debe tener al menos 5 caracteres</p>
+        }
+      </div>
+
+      <!-- Mensaje -->
+      <div class="mb-6">
+        <label for="message" class="block text-cyber-cyan font-semibold mb-2">
+          Mensaje *
+        </label>
+        <textarea
+          id="message"
+          formControlName="message"
+          rows="6"
+          placeholder="Escribe tu mensaje aquí..."
+          class="form-input resize-none"
+          [class.error]="hasError('message', 'required') || hasError('message', 'minlength')"
+        ></textarea>
+        @if (hasError('message', 'required')) {
+        <p class="error-message">El mensaje es requerido</p>
+        } @if (hasError('message', 'minlength')) {
+        <p class="error-message">
+          El mensaje debe tener al menos 10 caracteres
+        </p>
+        }
+      </div>
+
+      <!-- Botón de envío -->
+      <div class="text-center">
+        <button type="submit" [disabled]="isSubmitting()" class="submit-button">
+          @if (isSubmitting()) {
+          <svg class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+              fill="none"
+            ></circle>
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            ></path>
+          </svg>
+          Enviando... } @else {
+          <svg
+            class="w-5 h-5 mr-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+          Enviar Mensaje }
+        </button>
+      </div>
+    </form>
+
+    <!-- Información adicional -->
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="info-card">
+        <div class="text-4xl mb-3">📧</div>
+        <h3 class="text-lg font-bold text-cyber-cyan mb-2">Email</h3>
+        <p class="text-gray-400 text-sm">rafael@example.com</p>
+      </div>
+      <div class="info-card">
+        <div class="text-4xl mb-3">💼</div>
+        <h3 class="text-lg font-bold text-cyber-cyan mb-2">LinkedIn</h3>
+        <p class="text-gray-400 text-sm">@rafaelalvarado</p>
+      </div>
+      <div class="info-card">
+        <div class="text-4xl mb-3">🐙</div>
+        <h3 class="text-lg font-bold text-cyber-cyan mb-2">GitHub</h3>
+        <p class="text-gray-400 text-sm">@rafaelalvarado</p>
+      </div>
+    </div>
+  </div>
+</section>

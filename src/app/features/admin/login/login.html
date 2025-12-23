@@ -1,0 +1,141 @@
+<!-- Login Page -->
+<div
+  class="min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-br from-cyber-black via-cyber-dark to-cyber-black"
+>
+  <div class="max-w-md w-full">
+    <!-- Logo/Header -->
+    <div class="text-center mb-8 animate-fade-in">
+      <h1 class="text-4xl font-bold text-cyber-cyan text-glow-cyan mb-2">
+        Admin Panel
+      </h1>
+      <div
+        class="w-16 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent mx-auto mb-4"
+      ></div>
+      <p class="text-gray-400">Acceso restringido - Solo administradores</p>
+    </div>
+
+    <!-- Login Card -->
+    <div
+      class="glassmorphism p-8 rounded-lg border border-cyber-cyan/30 shadow-neon-cyan"
+    >
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Username Field -->
+        <div class="mb-6">
+          <label
+            for="username"
+            class="block text-sm font-medium text-cyber-cyan mb-2"
+          >
+            Usuario
+          </label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+            [class.border-cyber-cyan]="!hasError('username')"
+            [class.border-red-500]="hasError('username')"
+            [class.focus:border-cyber-cyan]="!hasError('username')"
+            [class.focus:shadow-neon-cyan]="!hasError('username')"
+            placeholder="Ingresa tu usuario"
+            autocomplete="username"
+          />
+          @if (hasError('username')) {
+          <p class="mt-2 text-sm text-red-500">
+            {{ getErrorMessage('username') }}
+          </p>
+          }
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-6">
+          <label
+            for="password"
+            class="block text-sm font-medium text-cyber-cyan mb-2"
+          >
+            Contraseña
+          </label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+            [class.border-cyber-cyan]="!hasError('password')"
+            [class.border-red-500]="hasError('password')"
+            [class.focus:border-cyber-cyan]="!hasError('password')"
+            [class.focus:shadow-neon-cyan]="!hasError('password')"
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+          />
+          @if (hasError('password')) {
+          <p class="mt-2 text-sm text-red-500">
+            {{ getErrorMessage('password') }}
+          </p>
+          }
+        </div>
+
+        <!-- Error Message -->
+        @if (errorMessage()) {
+        <div class="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500/30">
+          <p class="text-sm text-red-500">{{ errorMessage() }}</p>
+        </div>
+        }
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="loading()"
+          class="w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          [class.bg-cyber-cyan]="!loading()"
+          [class.text-black]="!loading()"
+          [class.hover:shadow-neon-cyan]="!loading()"
+          [class.bg-gray-600]="loading()"
+          [class.text-gray-400]="loading()"
+        >
+          @if (loading()) {
+          <span class="flex items-center justify-center gap-2">
+            <svg
+              class="animate-spin h-5 w-5"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+            Iniciando sesión...
+          </span>
+          } @else { Iniciar Sesión }
+        </button>
+      </form>
+
+      <!-- Info -->
+      <div class="mt-6 pt-6 border-t border-gray-700">
+        <p class="text-center text-sm text-gray-500">
+          Credenciales de prueba: <span class="text-cyber-cyan">admin</span> /
+          <span class="text-cyber-cyan">admin123</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="mt-6 text-center">
+      <a
+        routerLink="/"
+        class="text-sm text-gray-400 hover:text-cyber-cyan transition-colors duration-300"
+      >
+        ← Volver al portafolio
+      </a>
+    </div>
+  </div>
+</div>

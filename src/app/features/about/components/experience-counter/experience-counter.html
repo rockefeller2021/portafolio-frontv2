@@ -1,0 +1,46 @@
+<!-- Contador de Experiencia -->
+<div class="experience-counter">
+  <h3 class="text-cyber-cyan text-xl font-bold mb-4 text-center">
+    ⏱️ Experiencia Laboral en Tiempo Real
+  </h3>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+    <!-- Años -->
+    <div class="counter-card">
+      <div class="counter-value">{{ experienceTime().years }}</div>
+      <div class="counter-label">Años</div>
+    </div>
+
+    <!-- Meses -->
+    <div class="counter-card">
+      <div class="counter-value">{{ experienceTime().months }}</div>
+      <div class="counter-label">Meses</div>
+    </div>
+
+    <!-- Días -->
+    <div class="counter-card">
+      <div class="counter-value">{{ experienceTime().days }}</div>
+      <div class="counter-label">Días</div>
+    </div>
+
+    <!-- Horas -->
+    <div class="counter-card">
+      <div class="counter-value">{{ experienceTime().hours }}</div>
+      <div class="counter-label">Horas</div>
+    </div>
+
+    <!-- Minutos -->
+    <div class="counter-card">
+      <div class="counter-value">{{ experienceTime().minutes }}</div>
+      <div class="counter-label">Minutos</div>
+    </div>
+
+    <!-- Segundos -->
+    <div class="counter-card">
+      <div class="counter-value animate-pulse">
+        {{ experienceTime().seconds }}
+      </div>
+      <div class="counter-label">Segundos</div>
+    </div>
+  </div>
+</div>

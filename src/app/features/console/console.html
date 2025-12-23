@@ -1,0 +1,83 @@
+<!-- Sección La Consola -->
+<section class="min-h-screen py-20 px-4">
+  <div class="max-w-5xl mx-auto">
+    <!-- Título de la sección -->
+    <div class="text-center mb-12 animate-fade-in">
+      <h1
+        class="text-5xl md:text-6xl font-bold text-cyber-green text-glow-green mb-4"
+      >
+        La Consola
+      </h1>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-green to-transparent mx-auto mb-6"
+      ></div>
+      <p class="text-gray-400 text-lg">
+        Terminal interactivo - Escribe "help" para comenzar
+      </p>
+    </div>
+
+    <!-- Terminal -->
+    <div class="terminal-window animate-slide-in" (click)="focusInput()">
+      <!-- Header del terminal -->
+      <div class="terminal-header">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-red-500"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+          <div class="w-3 h-3 rounded-full bg-green-500"></div>
+        </div>
+        <div class="terminal-title">
+          rafael@portfolio:{{ currentSection() }}
+        </div>
+        <div class="w-16"></div>
+      </div>
+
+      <!-- Output del terminal -->
+      <div class="terminal-body" #outputContainer>
+        @for (line of output(); track $index) {
+        <div
+          class="terminal-line"
+          [class.command-line]="line.type === 'command'"
+          [class.error-line]="line.type === 'error'"
+        >
+          {{ line.content }}
+        </div>
+        }
+
+        <!-- Input line -->
+        <div class="terminal-input-line">
+          <span class="terminal-prompt">{{ getPrompt() }}</span>
+          <input
+            #terminalInput
+            type="text"
+            [(ngModel)]="currentCommand"
+            (keydown)="onKeyDown($event)"
+            (keydown.enter)="executeCommand()"
+            class="terminal-input"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span class="terminal-cursor">_</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ayuda rápida -->
+    <div class="mt-8 grid md:grid-cols-3 gap-4">
+      <div class="help-card">
+        <div class="text-2xl mb-2">💡</div>
+        <h3 class="text-cyber-green font-bold mb-1">Comandos</h3>
+        <p class="text-gray-400 text-sm">help, whoami, ls, cd, clear</p>
+      </div>
+      <div class="help-card">
+        <div class="text-2xl mb-2">⌨️</div>
+        <h3 class="text-cyber-green font-bold mb-1">Navegación</h3>
+        <p class="text-gray-400 text-sm">Usa ↑ ↓ para historial</p>
+      </div>
+      <div class="help-card">
+        <div class="text-2xl mb-2">🚀</div>
+        <h3 class="text-cyber-green font-bold mb-1">Navegar</h3>
+        <p class="text-gray-400 text-sm">cd [sección] para ir a otra página</p>
+      </div>
+    </div>
+  </div>
+</section>

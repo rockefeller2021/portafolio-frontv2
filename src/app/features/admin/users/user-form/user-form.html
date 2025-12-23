@@ -1,0 +1,225 @@
+<!-- User Form -->
+<div
+  class="min-h-screen bg-gradient-to-br from-cyber-black via-cyber-dark to-cyber-black px-4 py-8"
+>
+  <div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-cyber-cyan text-glow-cyan mb-2">
+        {{ isEditMode() ? 'Editar Usuario' : 'Nuevo Usuario' }}
+      </h1>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent"
+      ></div>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+    <div class="flex items-center justify-center py-20">
+      <div
+        class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-cyber-cyan"
+      ></div>
+    </div>
+    } @else {
+    <!-- Form -->
+    <form
+      [formGroup]="userForm"
+      (ngSubmit)="onSubmit()"
+      class="glassmorphism p-8 rounded-lg border border-cyber-cyan/30"
+    >
+      <!-- Username -->
+      <div class="mb-6">
+        <label
+          for="username"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Username *
+        </label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+          [class.border-cyber-cyan]="!hasError('username')"
+          [class.border-red-500]="hasError('username')"
+          [class.focus:border-cyber-cyan]="!hasError('username')"
+          [class.focus:shadow-neon-cyan]="!hasError('username')"
+          [class.opacity-50]="isEditMode()"
+          [class.cursor-not-allowed]="isEditMode()"
+          placeholder="Nombre de usuario"
+        />
+        @if (hasError('username')) {
+        <p class="mt-2 text-sm text-red-500">
+          {{ getErrorMessage('username') }}
+        </p>
+        } @if (isEditMode()) {
+        <p class="mt-2 text-xs text-gray-500">
+          El username no se puede modificar
+        </p>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="mb-6">
+        <label
+          for="email"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Email *
+        </label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+          [class.border-cyber-cyan]="!hasError('email')"
+          [class.border-red-500]="hasError('email')"
+          [class.focus:border-cyber-cyan]="!hasError('email')"
+          [class.focus:shadow-neon-cyan]="!hasError('email')"
+          placeholder="correo@ejemplo.com"
+        />
+        @if (hasError('email')) {
+        <p class="mt-2 text-sm text-red-500">{{ getErrorMessage('email') }}</p>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-6">
+        <label
+          for="password"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Contraseña {{ isEditMode() ? '(opcional)' : '*' }}
+        </label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+          [class.border-cyber-cyan]="!hasError('password')"
+          [class.border-red-500]="hasError('password')"
+          [class.focus:border-cyber-cyan]="!hasError('password')"
+          [class.focus:shadow-neon-cyan]="!hasError('password')"
+          placeholder="Mínimo 6 caracteres"
+        />
+        @if (hasError('password')) {
+        <p class="mt-2 text-sm text-red-500">
+          {{ getErrorMessage('password') }}
+        </p>
+        } @if (isEditMode()) {
+        <p class="mt-2 text-xs text-gray-500">
+          Dejar en blanco para mantener la contraseña actual
+        </p>
+        }
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-6">
+        <label
+          for="confirmPassword"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Confirmar Contraseña {{ isEditMode() ? '(opcional)' : '*' }}
+        </label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+          [class.border-cyber-cyan]="!hasError('confirmPassword')"
+          [class.border-red-500]="hasError('confirmPassword')"
+          [class.focus:border-cyber-cyan]="!hasError('confirmPassword')"
+          [class.focus:shadow-neon-cyan]="!hasError('confirmPassword')"
+          placeholder="Repetir contraseña"
+        />
+        @if (hasError('confirmPassword')) {
+        <p class="mt-2 text-sm text-red-500">
+          {{ getErrorMessage('confirmPassword') }}
+        </p>
+        }
+      </div>
+
+      <!-- Role -->
+      <div class="mb-8">
+        <label
+          for="role"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Rol *
+        </label>
+        <select
+          id="role"
+          formControlName="role"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white focus:outline-none"
+          [class.border-cyber-cyan]="!hasError('role')"
+          [class.border-red-500]="hasError('role')"
+          [class.focus:border-cyber-cyan]="!hasError('role')"
+          [class.focus:shadow-neon-cyan]="!hasError('role')"
+        >
+          @for (role of roles; track role) {
+          <option [value]="role">{{ role }}</option>
+          }
+        </select>
+        @if (hasError('role')) {
+        <p class="mt-2 text-sm text-red-500">{{ getErrorMessage('role') }}</p>
+        }
+        <p class="mt-2 text-xs text-gray-500">
+          <span class="text-cyber-magenta font-semibold">ADMIN:</span> Acceso
+          completo al panel de administración<br />
+          <span class="text-blue-400 font-semibold">USER:</span> Acceso limitado
+        </p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-4">
+        <button
+          type="submit"
+          [disabled]="saving()"
+          class="flex-1 py-3 px-6 rounded-lg font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          [class.bg-cyber-cyan]="!saving()"
+          [class.text-black]="!saving()"
+          [class.hover:shadow-neon-cyan]="!saving()"
+          [class.bg-gray-600]="saving()"
+          [class.text-gray-400]="saving()"
+        >
+          @if (saving()) {
+          <span class="flex items-center justify-center gap-2">
+            <svg
+              class="animate-spin h-5 w-5"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+            Guardando...
+          </span>
+          } @else { {{ isEditMode() ? 'Actualizar Usuario' : 'Crear Usuario' }}
+          }
+        </button>
+
+        <button
+          type="button"
+          (click)="cancel()"
+          [disabled]="saving()"
+          class="px-6 py-3 rounded-lg font-semibold bg-gray-700 text-gray-300 hover:bg-gray-600 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+    }
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<!-- User List Admin -->
+<div class="min-h-screen px-4 py-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8 flex items-center justify-between">
+      <div>
+        <h1 class="text-4xl font-bold text-cyber-cyan text-glow-cyan mb-2">Gestión de Usuarios</h1>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent"></div>
+      </div>
+      <a
+        routerLink="/admin/users/new"
+        class="px-6 py-3 rounded-lg bg-cyber-cyan text-black font-semibold hover:shadow-neon-cyan transition-all duration-300"
+      >
+        <span class="flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Nuevo Usuario
+        </span>
+      </a>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+      <div class="flex items-center justify-center py-20">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-cyber-cyan"></div>
+      </div>
+    } @else {
+      <!-- Users Table -->
+      @if (users().length === 0) {
+        <div class="glassmorphism p-12 rounded-lg border border-cyber-cyan/30 text-center">
+          <p class="text-gray-400 text-lg">No hay usuarios registrados</p>
+        </div>
+      } @else {
+        <div class="glassmorphism rounded-lg border border-cyber-cyan/30 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-cyber-gray border-b border-cyber-cyan/30">
+                <tr>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-cyber-cyan">Username</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-cyber-cyan">Email</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-cyber-cyan">Rol</th>
+                  <th class="px-6 py-4 text-left text-sm font-semibold text-cyber-cyan">Fecha Creación</th>
+                  <th class="px-6 py-4 text-center text-sm font-semibold text-cyber-cyan">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-cyber-gray">
+                @for (user of users(); track user.id) {
+                  <tr class="hover:bg-cyber-gray/50 transition-colors duration-200">
+                    <td class="px-6 py-4">
+                      <div class="text-white font-medium">{{ user.username }}</div>
+                    </td>
+                    <td class="px-6 py-4 text-gray-400">
+                      {{ user.email }}
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="px-3 py-1 rounded-full text-xs font-semibold"
+                        [class.bg-cyber-magenta/20]="user.role === 'ADMIN'"
+                        [class.text-cyber-magenta]="user.role === 'ADMIN'"
+                        [class.bg-blue-500/20]="user.role === 'USER'"
+                        [class.text-blue-400]="user.role === 'USER'"
+                      >
+                        {{ user.role }}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 text-gray-400 text-sm">
+                      {{ formatDate(user.createdAt) }}
+                    </td>
+                    <td class="px-6 py-4">
+                      <div class="flex items-center justify-center gap-2">
+                        <!-- Edit Button -->
+                        <a
+                          [routerLink]="['/admin/users/edit', user.id]"
+                          class="p-2 rounded-lg bg-cyber-cyan/20 text-cyber-cyan hover:bg-cyber-cyan hover:text-black transition-all duration-300"
+                          title="Editar"
+                        >
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                          </svg>
+                        </a>
+
+                        <!-- Delete Button -->
+                        <button
+                          (click)="deleteUser(user)"
+                          class="p-2 rounded-lg bg-red-500/20 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300"
+                          title="Eliminar"
+                        >
+                          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Results Count -->
+        <div class="mt-4 text-center text-gray-400 text-sm">
+          Total: {{ users().length }} usuarios
+        </div>
+      }
+    }
+  </div>
+</div>

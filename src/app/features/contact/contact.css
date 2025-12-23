@@ -1,0 +1,100 @@
+/* Estilos de la sección Contact */
+
+/* Input del formulario */
+.form-input {
+  @apply w-full px-4 py-3 rounded-lg bg-cyber-gray border border-cyber-cyan/30 text-white placeholder-gray-500 transition-all duration-300;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-input:focus {
+  @apply outline-none border-cyber-cyan;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.form-input.error {
+  @apply border-red-500;
+}
+
+.form-input.error:focus {
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+/* Mensaje de error */
+.error-message {
+  @apply text-red-400 text-sm mt-1;
+  animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Botón de envío */
+.submit-button {
+  @apply inline-flex items-center justify-center px-8 py-3 bg-cyber-cyan text-black font-bold rounded-lg transition-all duration-300;
+  min-width: 200px;
+}
+
+.submit-button:hover:not(:disabled) {
+  @apply transform scale-105;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+}
+
+.submit-button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Tarjeta de información */
+.info-card {
+  @apply glassmorphism p-6 rounded-lg border border-cyber-magenta/30 text-center transition-all duration-300;
+}
+
+.info-card:hover {
+  @apply border-cyber-magenta transform scale-105;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+}
+
+/* Animaciones */
+.animate-fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+.animate-slide-in {
+  animation: slideInFromBottom 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de spinner */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,46 @@
+/* Estilos del Footer Cyberpunk */
+
+/* Glassmorphism mejorado para el footer */
+footer.glassmorphism {
+  backdrop-filter: blur(12px);
+  background: rgba(10, 10, 10, 0.85);
+}
+
+/* Enlaces de redes sociales */
+.social-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.social-link svg {
+  filter: drop-shadow(0 0 0px transparent);
+  transition: filter 0.3s ease;
+}
+
+.social-link:hover svg {
+  filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.8));
+}
+
+/* Animación del corazón */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.animate-pulse {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}

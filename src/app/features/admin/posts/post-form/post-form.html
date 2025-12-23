@@ -1,0 +1,260 @@
+<!-- Post Form -->
+<div
+  class="min-h-screen bg-gradient-to-br from-cyber-black via-cyber-dark to-cyber-black px-4 py-8"
+>
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-cyber-cyan text-glow-cyan mb-2">
+        {{ isEditMode() ? 'Editar Post' : 'Nuevo Post' }}
+      </h1>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent"
+      ></div>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+    <div class="flex items-center justify-center py-20">
+      <div
+        class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-cyber-cyan"
+      ></div>
+    </div>
+    } @else {
+    <!-- Form -->
+    <form
+      [formGroup]="postForm"
+      (ngSubmit)="onSubmit()"
+      class="glassmorphism p-8 rounded-lg border border-cyber-cyan/30"
+    >
+      <!-- Title -->
+      <div class="mb-6">
+        <label
+          for="title"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Título *
+        </label>
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+          [class.border-cyber-cyan]="!hasError('title')"
+          [class.border-red-500]="hasError('title')"
+          [class.focus:border-cyber-cyan]="!hasError('title')"
+          [class.focus:shadow-neon-cyan]="!hasError('title')"
+          placeholder="Título del post"
+        />
+        @if (hasError('title')) {
+        <p class="mt-2 text-sm text-red-500">{{ getErrorMessage('title') }}</p>
+        }
+      </div>
+
+      <!-- Excerpt -->
+      <div class="mb-6">
+        <label
+          for="excerpt"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Extracto *
+        </label>
+        <textarea
+          id="excerpt"
+          formControlName="excerpt"
+          rows="3"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none resize-none"
+          [class.border-cyber-cyan]="!hasError('excerpt')"
+          [class.border-red-500]="hasError('excerpt')"
+          [class.focus:border-cyber-cyan]="!hasError('excerpt')"
+          [class.focus:shadow-neon-cyan]="!hasError('excerpt')"
+          placeholder="Breve descripción del post"
+        ></textarea>
+        @if (hasError('excerpt')) {
+        <p class="mt-2 text-sm text-red-500">
+          {{ getErrorMessage('excerpt') }}
+        </p>
+        }
+      </div>
+
+      <!-- Content -->
+      <div class="mb-6">
+        <label
+          for="content"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Contenido *
+        </label>
+        <textarea
+          id="content"
+          formControlName="content"
+          rows="12"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none resize-none font-mono text-sm"
+          [class.border-cyber-cyan]="!hasError('content')"
+          [class.border-red-500]="hasError('content')"
+          [class.focus:border-cyber-cyan]="!hasError('content')"
+          [class.focus:shadow-neon-cyan]="!hasError('content')"
+          placeholder="Contenido completo del post (HTML permitido)"
+        ></textarea>
+        @if (hasError('content')) {
+        <p class="mt-2 text-sm text-red-500">
+          {{ getErrorMessage('content') }}
+        </p>
+        }
+        <p class="mt-2 text-xs text-gray-500">
+          Puedes usar HTML para formatear el contenido
+        </p>
+      </div>
+
+      <!-- Category and Read Time -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- Category -->
+        <div>
+          <label
+            for="category"
+            class="block text-sm font-medium text-cyber-cyan mb-2"
+          >
+            Categoría *
+          </label>
+          <select
+            id="category"
+            formControlName="category"
+            class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white focus:outline-none"
+            [class.border-cyber-cyan]="!hasError('category')"
+            [class.border-red-500]="hasError('category')"
+            [class.focus:border-cyber-cyan]="!hasError('category')"
+            [class.focus:shadow-neon-cyan]="!hasError('category')"
+          >
+            <option value="">Selecciona una categoría</option>
+            @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+          @if (hasError('category')) {
+          <p class="mt-2 text-sm text-red-500">
+            {{ getErrorMessage('category') }}
+          </p>
+          }
+        </div>
+
+        <!-- Read Time -->
+        <div>
+          <label
+            for="readTime"
+            class="block text-sm font-medium text-cyber-cyan mb-2"
+          >
+            Tiempo de Lectura *
+          </label>
+          <input
+            id="readTime"
+            type="text"
+            formControlName="readTime"
+            class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+            [class.border-cyber-cyan]="!hasError('readTime')"
+            [class.border-red-500]="hasError('readTime')"
+            [class.focus:border-cyber-cyan]="!hasError('readTime')"
+            [class.focus:shadow-neon-cyan]="!hasError('readTime')"
+            placeholder="ej: 5 min"
+          />
+          @if (hasError('readTime')) {
+          <p class="mt-2 text-sm text-red-500">
+            {{ getErrorMessage('readTime') }}
+          </p>
+          }
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="mb-6">
+        <label
+          for="tags"
+          class="block text-sm font-medium text-cyber-cyan mb-2"
+        >
+          Tags *
+        </label>
+        <input
+          id="tags"
+          type="text"
+          formControlName="tags"
+          class="w-full px-4 py-3 rounded-lg bg-cyber-gray border transition-all duration-300 text-white placeholder-gray-500 focus:outline-none"
+          [class.border-cyber-cyan]="!hasError('tags')"
+          [class.border-red-500]="hasError('tags')"
+          [class.focus:border-cyber-cyan]="!hasError('tags')"
+          [class.focus:shadow-neon-cyan]="!hasError('tags')"
+          placeholder="Angular, TypeScript, Testing (separados por coma)"
+        />
+        @if (hasError('tags')) {
+        <p class="mt-2 text-sm text-red-500">{{ getErrorMessage('tags') }}</p>
+        }
+        <p class="mt-2 text-xs text-gray-500">Separa los tags con comas</p>
+      </div>
+
+      <!-- Published Toggle -->
+      <div class="mb-8">
+        <label class="flex items-center cursor-pointer">
+          <input
+            type="checkbox"
+            formControlName="published"
+            class="sr-only peer"
+          />
+          <div
+            class="relative w-14 h-7 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-cyber-cyan/30 rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-cyber-cyan"
+          ></div>
+          <span class="ms-3 text-sm font-medium text-gray-300">
+            Publicar inmediatamente
+          </span>
+        </label>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-4">
+        <button
+          type="submit"
+          [disabled]="saving()"
+          class="flex-1 py-3 px-6 rounded-lg font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          [class.bg-cyber-cyan]="!saving()"
+          [class.text-black]="!saving()"
+          [class.hover:shadow-neon-cyan]="!saving()"
+          [class.bg-gray-600]="saving()"
+          [class.text-gray-400]="saving()"
+        >
+          @if (saving()) {
+          <span class="flex items-center justify-center gap-2">
+            <svg
+              class="animate-spin h-5 w-5"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              ></path>
+            </svg>
+            Guardando...
+          </span>
+          } @else { {{ isEditMode() ? 'Actualizar Post' : 'Crear Post' }} }
+        </button>
+
+        <button
+          type="button"
+          (click)="cancel()"
+          [disabled]="saving()"
+          class="px-6 py-3 rounded-lg font-semibold bg-gray-700 text-gray-300 hover:bg-gray-600 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+    }
+  </div>
+</div>

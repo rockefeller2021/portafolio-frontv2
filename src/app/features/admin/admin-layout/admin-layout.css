@@ -1,0 +1,47 @@
+/* AdminLayout Styles */
+
+/* Sidebar animations */
+aside {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Enhanced active link styles */
+a[routerLinkActive] {
+  position: relative;
+}
+
+/* Left border accent for active item */
+a.bg-cyber-cyan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, transparent, #00ffff, transparent);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* Glow effect for active item */
+a.bg-cyber-cyan {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+  position: relative;
+  overflow: visible;
+}
+
+/* Smooth transitions for menu items */
+a {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile sidebar */
+@media (max-width: 1024px) {
+  aside {
+    transform: translateX(-100%);
+  }
+  
+  aside.translate-x-0 {
+    transform: translateX(0);
+  }
+}

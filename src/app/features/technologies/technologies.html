@@ -1,0 +1,79 @@
+<!-- Sección Tecnologías -->
+<section class="min-h-screen py-20 px-4">
+  <div class="max-w-7xl mx-auto">
+    <!-- Título de la sección -->
+    <div class="text-center mb-16 animate-fade-in">
+      <h1
+        class="text-5xl md:text-6xl font-bold text-cyber-cyan text-glow-cyan mb-4"
+      >
+        Tecnologías
+      </h1>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent mx-auto mb-6"
+      ></div>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        Stack tecnológico con el que trabajo día a día para crear soluciones de
+        calidad
+      </p>
+    </div>
+
+    <!-- Carrusel Infinito -->
+    <div class="carousel-container mb-16">
+      <div class="carousel-track">
+        @for (tech of duplicatedTechnologies; track $index) {
+        <div class="tech-card">
+          <div class="tech-icon">{{ tech.icon }}</div>
+          <h3 class="tech-name" [ngClass]="tech.color">{{ tech.name }}</h3>
+          <p class="tech-category">{{ tech.category }}</p>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Grid de Tecnologías (vista detallada) -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 animate-slide-in">
+      @for (tech of technologies; track tech.name) {
+      <div class="tech-detail-card glassmorphism">
+        <div class="flex items-center gap-4 mb-4">
+          <span class="text-5xl">{{ tech.icon }}</span>
+          <div>
+            <h3 class="text-2xl font-bold" [ngClass]="tech.color">
+              {{ tech.name }}
+            </h3>
+            <p class="text-sm text-gray-400">{{ tech.category }}</p>
+          </div>
+        </div>
+
+        <!-- Barra de progreso (visual) -->
+        <div class="w-full bg-cyber-gray rounded-full h-2 mb-2">
+          <div
+            class="h-2 rounded-full bg-gradient-to-r from-cyber-cyan to-cyber-magenta"
+            style="width: 85%"
+          ></div>
+        </div>
+        <p class="text-xs text-gray-500 text-right">Nivel: Avanzado</p>
+      </div>
+      }
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="stat-card">
+        <div class="stat-value">{{ technologies.length }}+</div>
+        <div class="stat-label">Tecnologías</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5+</div>
+        <div class="stat-label">Años de Experiencia</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100+</div>
+        <div class="stat-label">Proyectos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">Aprendizaje</div>
+      </div>
+    </div>
+  </div>
+</section>

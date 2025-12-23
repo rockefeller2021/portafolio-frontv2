@@ -1,0 +1,194 @@
+<!-- Message List Admin -->
+<div class="min-h-screen px-4 py-8">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8 flex items-center justify-between">
+      <div>
+        <h1 class="text-4xl font-bold text-cyber-cyan text-glow-cyan mb-2">Mensajes de Contacto</h1>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-cyber-cyan to-transparent mb-4"></div>
+        <p class="text-gray-400">
+          Total: {{ messages().length }} mensajes
+          @if (unreadCount() > 0) {
+            <span class="ml-2 px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-400">
+              {{ unreadCount() }} sin leer
+            </span>
+          }
+        </p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="glassmorphism p-4 rounded-lg border border-cyber-cyan/30 mb-6">
+      <div class="flex gap-2">
+        <button
+          (click)="onFilterChange('all')"
+          [class.bg-cyber-cyan]="filterStatus() === 'all'"
+          [class.text-black]="filterStatus() === 'all'"
+          [class.bg-cyber-gray]="filterStatus() !== 'all'"
+          [class.text-gray-300]="filterStatus() !== 'all'"
+          class="px-4 py-2 rounded-lg font-medium transition-all duration-300"
+        >
+          Todos
+        </button>
+        <button
+          (click)="onFilterChange('unread')"
+          [class.bg-green-500]="filterStatus() === 'unread'"
+          [class.text-black]="filterStatus() === 'unread'"
+          [class.bg-cyber-gray]="filterStatus() !== 'unread'"
+          [class.text-gray-300]="filterStatus() !== 'unread'"
+          class="px-4 py-2 rounded-lg font-medium transition-all duration-300"
+        >
+          No leídos ({{ unreadCount() }})
+        </button>
+        <button
+          (click)="onFilterChange('read')"
+          [class.bg-cyber-magenta]="filterStatus() === 'read'"
+          [class.text-black]="filterStatus() === 'read'"
+          [class.bg-cyber-gray]="filterStatus() !== 'read'"
+          [class.text-gray-300]="filterStatus() !== 'read'"
+          class="px-4 py-2 rounded-lg font-medium transition-all duration-300"
+        >
+          Leídos
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+      <div class="flex items-center justify-center py-20">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-cyber-cyan"></div>
+      </div>
+    } @else {
+      <!-- Messages List -->
+      @if (getFilteredMessages().length === 0) {
+        <div class="glassmorphism p-12 rounded-lg border border-cyber-cyan/30 text-center">
+          <p class="text-gray-400 text-lg">No hay mensajes para mostrar</p>
+        </div>
+      } @else {
+        <div class="space-y-4">
+          @for (message of getFilteredMessages(); track message.id) {
+            <div
+              (click)="openMessage(message)"
+              class="glassmorphism p-6 rounded-lg border transition-all duration-300 cursor-pointer hover:shadow-neon-cyan"
+              [class.border-green-500/50]="!message.isRead"
+              [class.border-cyber-cyan/30]="message.isRead"
+              [class.bg-green-500/5]="!message.isRead"
+            >
+              <div class="flex items-start justify-between">
+                <div class="flex-1">
+                  <!-- Header -->
+                  <div class="flex items-center gap-3 mb-2">
+                    @if (!message.isRead) {
+                      <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                    }
+                    <h3 class="text-lg font-semibold text-white">{{ message.name }}</h3>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold"
+                      [class.bg-green-500/20]="!message.isRead"
+                      [class.text-green-400]="!message.isRead"
+                      [class.bg-gray-500/20]="message.isRead"
+                      [class.text-gray-400]="message.isRead"
+                    >
+                      {{ message.isRead ? 'Leído' : 'Nuevo' }}
+                    </span>
+                  </div>
+
+                  <!-- Email and Subject -->
+                  <div class="mb-3">
+                    <p class="text-sm text-cyber-cyan">{{ message.email }}</p>
+                    <p class="text-white font-medium mt-1">{{ message.subject }}</p>
+                  </div>
+
+                  <!-- Message Preview -->
+                  <p class="text-gray-400 text-sm line-clamp-2">
+                    {{ message.message }}
+                  </p>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-col items-end gap-2 ml-4">
+                  <span class="text-xs text-gray-500">{{ formatDate(message.createdAt) }}</span>
+                  <button
+                    (click)="toggleReadStatus(message, $event)"
+                    class="p-2 rounded-lg transition-all duration-300"
+                    [class.bg-green-500/20]="!message.isRead"
+                    [class.text-green-400]="!message.isRead"
+                    [class.hover:bg-green-500]="!message.isRead"
+                    [class.hover:text-white]="!message.isRead"
+                    [class.bg-gray-500/20]="message.isRead"
+                    [class.text-gray-400]="message.isRead"
+                    title="{{ message.isRead ? 'Ya leído' : 'Marcar como leído' }}"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>
+
+<!-- Message Detail Modal -->
+@if (selectedMessage()) {
+  <div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in"
+    (click)="closeMessage()"
+  >
+    <div class="glassmorphism max-w-3xl w-full rounded-lg border border-cyber-cyan shadow-neon-cyan p-8 animate-scale-in"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-cyber-cyan mb-2">{{ selectedMessage()!.subject }}</h2>
+          <div class="flex items-center gap-4 text-sm text-gray-400">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              {{ selectedMessage()!.name }}
+            </span>
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              {{ selectedMessage()!.email }}
+            </span>
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              {{ formatDate(selectedMessage()!.createdAt) }}
+            </span>
+          </div>
+        </div>
+        <button
+          (click)="closeMessage()"
+          class="p-2 rounded-lg bg-red-500/20 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="bg-cyber-gray/50 rounded-lg p-6 mb-6">
+        <p class="text-white whitespace-pre-wrap">{{ selectedMessage()!.message }}</p>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex justify-end">
+        <button
+          (click)="closeMessage()"
+          class="px-6 py-3 rounded-lg bg-cyber-cyan text-black font-semibold hover:shadow-neon-cyan transition-all duration-300"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+}
